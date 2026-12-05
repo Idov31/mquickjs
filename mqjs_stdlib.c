@@ -316,6 +316,7 @@ static const JSPropDef js_date_proto[] = {
 static const JSClassDef js_date_class =
     JS_CLASS_DEF("Date", 7, js_date_constructor, JS_CLASS_DATE, js_date, js_date_proto, NULL, NULL);
 
+#ifndef MQUICKJS_KERNEL_STDLIB
 static const JSPropDef js_console[] = {
     JS_CFUNC_DEF("log", 1, js_print),
     JS_PROP_END,
@@ -330,6 +331,7 @@ static const JSPropDef js_performance[] = {
 };
 static const JSClassDef js_performance_obj =
     JS_OBJECT_DEF("Performance", js_performance);
+#endif
 
 static const JSPropDef js_global_object[] = {
     JS_PROP_CLASS_DEF("Object", &js_object_class),
@@ -375,6 +377,7 @@ static const JSPropDef js_global_object[] = {
     /* Note: null is expanded as the global object in js_global_object[] */
     JS_PROP_NULL_DEF("globalThis", 0 ),
 
+#ifndef MQUICKJS_KERNEL_STDLIB
     JS_PROP_CLASS_DEF("console", &js_console_obj),
     JS_PROP_CLASS_DEF("performance", &js_performance_obj),
     JS_CFUNC_DEF("print", 1, js_print),
@@ -387,6 +390,7 @@ static const JSPropDef js_global_object[] = {
     JS_CFUNC_DEF("load", 1, js_load),
     JS_CFUNC_DEF("setTimeout", 2, js_setTimeout),
     JS_CFUNC_DEF("clearTimeout", 1, js_clearTimeout),
+#endif
 #endif
     JS_PROP_END,
 };
@@ -404,5 +408,9 @@ static const JSPropDef js_c_function_decl[] = {
 
 int main(int argc, char **argv)
 {
+#ifdef MQUICKJS_KERNEL_STDLIB
+    return build_atoms("mquickjs_kernel_stdlib", js_global_object, js_c_function_decl, argc, argv);
+#else
     return build_atoms("js_stdlib", js_global_object, js_c_function_decl, argc, argv);
+#endif
 }

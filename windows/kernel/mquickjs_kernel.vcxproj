@@ -1,0 +1,63 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{DF858B88-80B7-45FF-995A-B828712E42B8}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="Kernel.Config.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="Kernel.Compile.props" />
+  <PropertyGroup>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+    <GeneratedDir>$(IntDir)generated\</GeneratedDir>
+    <HostOutput>$(IntDir)host\</HostOutput>
+    <HostGenerator>$(HostOutput)stdlib_generator.exe</HostGenerator>
+    <HostProperties>Configuration=Release;Platform=x64;MquickjsHostOutput=$(HostOutput)</HostProperties>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <WarningLevel>Level3</WarningLevel>
+      <AdditionalIncludeDirectories>$(GeneratedDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>MQUICKJS_WINDOWS_KERNEL;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/clang:-fno-math-errno /clang:-fno-trapping-math %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="$(MquickjsRoot)mquickjs.c" />
+    <ClCompile Include="$(MquickjsRoot)dtoa.c" />
+    <ClCompile Include="$(MquickjsRoot)libm.c">
+      <UndefinePreprocessorDefinitions>NDEBUG;%(UndefinePreprocessorDefinitions)</UndefinePreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="$(MquickjsRoot)cutils.c" />
+    <ClCompile Include="mquickjs_kernel.c" />
+    <ClInclude Include="mquickjs_kernel.h" />
+    <ClInclude Include="mquickjs_kernel_runtime.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ItemGroup>
+    <GeneratedHeader Include="$(GeneratedDir)mquickjs_atom.h;$(GeneratedDir)mquickjs_kernel_stdlib.h" />
+  </ItemGroup>
+  <Target Name="BuildHostGenerator">
+    <MSBuild Projects="stdlib_generator.vcxproj" Targets="Build" Properties="$(HostProperties)" />
+  </Target>
+  <Target Name="GenerateStandardLibrary" BeforeTargets="ClCompile" DependsOnTargets="BuildHostGenerator"
+          Inputs="$(HostGenerator);$(MSBuildProjectFullPath)" Outputs="@(GeneratedHeader)">
+    <MakeDir Directories="$(GeneratedDir)" />
+    <Exec Command="&quot;$(HostGenerator)&quot; -m64 -a &gt; &quot;$(GeneratedDir)mquickjs_atom.tmp&quot;" />
+    <Exec Command="&quot;$(HostGenerator)&quot; -m64 &gt; &quot;$(GeneratedDir)mquickjs_kernel_stdlib.tmp&quot;" />
+    <Move SourceFiles="$(GeneratedDir)mquickjs_atom.tmp;$(GeneratedDir)mquickjs_kernel_stdlib.tmp"
+          DestinationFiles="@(GeneratedHeader)" />
+  </Target>
+  <Target Name="CleanStandardLibrary" BeforeTargets="Clean">
+    <MSBuild Projects="stdlib_generator.vcxproj" Targets="Clean" Properties="$(HostProperties)" />
+    <Delete Files="@(GeneratedHeader);$(GeneratedDir)mquickjs_atom.tmp;$(GeneratedDir)mquickjs_kernel_stdlib.tmp" />
+  </Target>
+</Project>

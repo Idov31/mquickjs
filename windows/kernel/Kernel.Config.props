@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup Label="Configuration">
+    <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+    <DriverType>WDM</DriverType>
+    <DriverTargetPlatform>Desktop</DriverTargetPlatform>
+    <TargetVersion>Windows10</TargetVersion>
+    <_NT_TARGET_VERSION>0x0A000010</_NT_TARGET_VERSION>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <!-- clang-cl does not implement the WDK's default MSVC /Qspectre option. -->
+    <Driver_SpectreMitigation>false</Driver_SpectreMitigation>
+    <SignMode>Off</SignMode>
+    <EnableInf2Cat>false</EnableInf2Cat>
+  </PropertyGroup>
+</Project>

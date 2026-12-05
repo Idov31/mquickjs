@@ -31,6 +31,10 @@
 #include <math.h>
 #include <setjmp.h>
 
+#ifdef MQUICKJS_WINDOWS_KERNEL
+#include "mquickjs_kernel_runtime.h"
+#endif
+
 #include "cutils.h"
 #include "dtoa.h"
 #include "mquickjs_priv.h"
@@ -432,7 +436,11 @@ static __maybe_unused const JSOpCode opcode_info[OP_COUNT] = {
 #undef FMT
 };
 
+#ifdef MQUICKJS_WINDOWS_KERNEL
+#include <mquickjs_atom.h>
+#else
 #include "mquickjs_atom.h"
+#endif
 
 JSValue *JS_PushGCRef(JSContext *ctx, JSGCRef *ref)
 {
