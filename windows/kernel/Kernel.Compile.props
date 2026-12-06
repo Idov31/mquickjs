@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <OutDir>$(MquickjsOutput)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\$(MSBuildProjectName)\</IntDir>
+    <MquickjsClangTarget Condition="'$(Platform)' == 'x64'">x86_64-pc-windows-msvc</MquickjsClangTarget>
+    <MquickjsClangTarget Condition="'$(Platform)' == 'ARM64'">aarch64-pc-windows-msvc</MquickjsClangTarget>
+    <!-- Use SDK C declarations with WDK libraries. Mixing in km\crt headers
+         causes incompatible declarations, including _locale_t and math. -->
+    <IncludePath>$(VC_IncludePath);$(UniversalCRTSdkDir)Include\$(UCRTVersion)\ucrt;$(KM_IncludePath);$(KIT_SHARED_IncludePath);$(KIT_SHARED_INC_PATH_WDK)</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MquickjsRoot);$(MSBuildThisFileDirectory);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <MinimalRebuild></MinimalRebuild>
+      <OmitDefaultLibName>true</OmitDefaultLibName>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <!-- Supply clang's kernel switch explicitly. The WDK's extra options
+           include undocumented cl.exe-only switches such as -cbstring. -->
+      <AdditionalOptions>--target=$(MquickjsClangTarget) /kernel</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>

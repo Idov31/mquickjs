@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <WindowsTargetPlatformVersion>10.0.28000.0</WindowsTargetPlatformVersion>
+    <MquickjsRoot>$(MSBuildThisFileDirectory)..\..\</MquickjsRoot>
+    <MquickjsOutput>$(MSBuildThisFileDirectory)out\</MquickjsOutput>
+    <MquickjsClangBin Condition="'$(MquickjsClangBin)' == ''">$(ProgramW6432)\LLVM\bin</MquickjsClangBin>
+    <CLToolPath>$(MquickjsClangBin)</CLToolPath>
+    <CLToolExe>clang-cl.exe</CLToolExe>
+  </PropertyGroup>
+</Project>

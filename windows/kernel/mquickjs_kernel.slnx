@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Release" />
+    <Platform Name="x64" />
+    <Platform Name="ARM64" />
+  </Configurations>
+  <Project Path="mquickjs_kernel.vcxproj" />
+  <Project Path="kernel_smoke.vcxproj" />
+</Solution>
