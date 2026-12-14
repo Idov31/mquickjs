@@ -27,6 +27,9 @@
 #include <string.h>
 
 #include "mquickjs_build.h"
+#ifdef MQUICKJS_KERNEL_STDLIB
+#include "windows/kernel/mquickjs_nidhogg_methods.h"
+#endif
 
 /* defined in mqjs_example.c */
 //#define CONFIG_CLASS_EXAMPLE
@@ -333,6 +336,48 @@ static const JSClassDef js_performance_obj =
     JS_OBJECT_DEF("Performance", js_performance);
 #endif
 
+#ifdef MQUICKJS_KERNEL_STDLIB
+static const JSPropDef js_nidhogg[] = {
+    JS_CFUNC_MAGIC_DEF("protectUnprotectProcess", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_PROTECT_UNPROTECT_PROCESS),
+    JS_CFUNC_MAGIC_DEF("clearProcesses", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_CLEAR_PROCESSES),
+    JS_CFUNC_MAGIC_DEF("hideUnhideProcess", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_HIDE_UNHIDE_PROCESS),
+    JS_CFUNC_MAGIC_DEF("elevateProcess", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_ELEVATE_PROCESS),
+    JS_CFUNC_MAGIC_DEF("setProcessSignatureLevel", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_SET_PROCESS_SIGNATURE_LEVEL),
+    JS_CFUNC_MAGIC_DEF("listProcesses", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_LIST_PROCESSES),
+    JS_CFUNC_MAGIC_DEF("protectUnprotectThread", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_PROTECT_UNPROTECT_THREAD),
+    JS_CFUNC_MAGIC_DEF("clearThreads", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_CLEAR_THREADS),
+    JS_CFUNC_MAGIC_DEF("hideUnhideThread", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_HIDE_UNHIDE_THREAD),
+    JS_CFUNC_MAGIC_DEF("listThreads", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_LIST_THREADS),
+    JS_CFUNC_MAGIC_DEF("protectUnprotectFile", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_PROTECT_UNPROTECT_FILE),
+    JS_CFUNC_MAGIC_DEF("clearProtectedFiles", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_CLEAR_PROTECTED_FILES),
+    JS_CFUNC_MAGIC_DEF("listFiles", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_LIST_FILES),
+    JS_CFUNC_MAGIC_DEF("protectHideRegitem", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_PROTECT_HIDE_REGITEM),
+    JS_CFUNC_MAGIC_DEF("unprotectUnhideRegitem", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_UNPROTECT_UNHIDE_REGITEM),
+    JS_CFUNC_MAGIC_DEF("clearRegitems", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_CLEAR_REGITEMS),
+    JS_CFUNC_MAGIC_DEF("listRegitems", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_LIST_REGITEMS),
+    JS_CFUNC_MAGIC_DEF("patchModule", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_PATCH_MODULE),
+    JS_CFUNC_MAGIC_DEF("injectShellcode", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_INJECT_SHELLCODE),
+    JS_CFUNC_MAGIC_DEF("injectDll", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_INJECT_DLL),
+    JS_CFUNC_MAGIC_DEF("hideRestoreModule", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_HIDE_RESTORE_MODULE),
+    JS_CFUNC_MAGIC_DEF("hideUnhideDriver", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_HIDE_UNHIDE_DRIVER),
+    JS_CFUNC_MAGIC_DEF("dumpCredentials", 0, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_DUMP_CREDENTIALS),
+    JS_CFUNC_MAGIC_DEF("listObcallbacks", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_LIST_OBCALLBACKS),
+    JS_CFUNC_MAGIC_DEF("listPsroutines", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_LIST_PSROUTINES),
+    JS_CFUNC_MAGIC_DEF("listRegcallbacks", 0, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_LIST_REGCALLBACKS),
+    JS_CFUNC_MAGIC_DEF("removeRestoreCallback", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_REMOVE_RESTORE_CALLBACK),
+    JS_CFUNC_MAGIC_DEF("enableDisableEtwti", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_ENABLE_DISABLE_ETWTI),
+    JS_CFUNC_MAGIC_DEF("hideUnhidePort", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_HIDE_UNHIDE_PORT),
+    JS_CFUNC_MAGIC_DEF("clearHiddenPorts", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_CLEAR_HIDDEN_PORTS),
+    JS_CFUNC_MAGIC_DEF("listHiddenPorts", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_LIST_HIDDEN_PORTS),
+    JS_CFUNC_MAGIC_DEF("execNof", 1, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_EXEC_NOF),
+    JS_CFUNC_MAGIC_DEF("listDisabledCallbacks", 0, js_nidhogg_dispatch, MQUICKJS_NIDHOGG_LIST_DISABLED_CALLBACKS),
+    JS_PROP_END,
+};
+
+static const JSClassDef js_nidhogg_obj =
+    JS_OBJECT_DEF("Nidhogg", js_nidhogg);
+#endif
+
 static const JSPropDef js_global_object[] = {
     JS_PROP_CLASS_DEF("Object", &js_object_class),
     JS_PROP_CLASS_DEF("Function", &js_function_class),
@@ -376,6 +421,10 @@ static const JSPropDef js_global_object[] = {
     JS_PROP_UNDEFINED_DEF("undefined", 0 ),
     /* Note: null is expanded as the global object in js_global_object[] */
     JS_PROP_NULL_DEF("globalThis", 0 ),
+
+#ifdef MQUICKJS_KERNEL_STDLIB
+    JS_PROP_CLASS_DEF("Nidhogg", &js_nidhogg_obj),
+#endif
 
 #ifndef MQUICKJS_KERNEL_STDLIB
     JS_PROP_CLASS_DEF("console", &js_console_obj),

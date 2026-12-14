@@ -41,6 +41,12 @@ input and native call depth. `JS_SetInterruptHandler` can interrupt script
 execution at VM polling points. The driver remains responsible for native stack
 headroom and work performed by its callbacks.
 
+The kernel standard library includes a `Nidhogg` object. To enable its methods,
+set the context opaque pointer to a `MquickjsKernelHost` with a `dispatch`
+callback. Method IDs are declared in `mquickjs_nidhogg_methods.h`. Without a
+host, methods throw a JavaScript type error. Keep the host and its opaque data
+alive until the context is freed.
+
 The embedded library retains the interpreter built-ins, including `Math`,
 `JSON`, `RegExp`, typed arrays, and `Date`. The kernel profile omits CLI file
 loading, timers, `console`, `print`, `performance`, and the explicit `gc()`

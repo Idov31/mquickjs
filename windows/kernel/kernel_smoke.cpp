@@ -36,7 +36,8 @@ static bool run_smoke(JSContext *ctx)
         "typeof load === 'undefined' && typeof setTimeout === 'undefined' && "
         "typeof clearTimeout === 'undefined' && "
         "typeof console === 'undefined' && typeof performance === 'undefined' && "
-        "typeof print === 'undefined' && typeof gc === 'undefined') ? bytes[0] : -1;");
+        "typeof print === 'undefined' && typeof gc === 'undefined' && "
+        "typeof Nidhogg.protectUnprotectProcess === 'function') ? bytes[0] : -1;");
     int value;
     if (JS_IsException(result) || JS_ToInt32(ctx, &value, result) || value != 3) {
         return false;

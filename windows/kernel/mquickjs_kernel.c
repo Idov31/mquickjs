@@ -47,4 +47,17 @@ static JSValue js_date_now(JSContext *ctx, JSValue *this_val, int argc,
     return JS_NewInt64(ctx, kernel_date_ms());
 }
 
+static JSValue js_nidhogg_dispatch(JSContext *ctx, JSValue *this_val, int argc,
+                                   JSValue *argv, int magic)
+{
+    MquickjsKernelHost *host = (MquickjsKernelHost *)JS_GetContextOpaque(ctx);
+
+    (void)this_val;
+    if (!host || !host->dispatch || magic < 0 ||
+        magic >= MQUICKJS_NIDHOGG_METHOD_COUNT)
+        return JS_ThrowTypeError(ctx, "Nidhogg method unavailable");
+    return host->dispatch(ctx, host->opaque, (MquickjsNidhoggMethod)magic,
+                          argc, argv);
+}
+
 #include "mquickjs_kernel_stdlib.h"

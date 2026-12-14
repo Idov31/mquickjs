@@ -25,7 +25,24 @@
 #ifndef MQUICKJS_H
 #define MQUICKJS_H
 
+#ifdef NIDHOGG_SCRIPT_ENABLED
+#include <ntdef.h>
+typedef signed char int8_t;
+typedef short int16_t;
+typedef int int32_t;
+typedef long long int64_t;
+typedef unsigned char uint8_t;
+typedef unsigned short uint16_t;
+typedef unsigned int uint32_t;
+typedef unsigned long long uint64_t;
+typedef ULONG_PTR uintptr_t;
+#define INTPTR_MAX 9223372036854775807LL
+#define INT64_MAX 9223372036854775807LL
+#define PRIo64 "llo"
+#define PRIo32 "o"
+#else
 #include <inttypes.h>
+#endif
 
 #if defined(__GNUC__) || defined(__clang__)
 #define __js_printf_like(f, a)   __attribute__((format(printf, f, a)))
