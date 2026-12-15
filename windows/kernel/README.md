@@ -1,7 +1,7 @@
 # Micro QuickJS for Windows kernel drivers
 
-The WDK solution builds a static C library for x64 and ARM64 drivers targeting
-Windows 11 24H2 or later. Use Visual Studio 2026 with the matching 10.0.28000
+The WDK solution builds a static C library for x64 and ARM64 drivers. The x64
+archive targets Windows 10 1507 through Windows 11 25H2. Use Visual Studio 2026 with the matching 10.0.28000
 SDK and WDK, the x64 and ARM64 MSVC build tools, and LLVM clang-cl 22.1.6.
 The build runs the standard-library generator as an x64 user-mode tool.
 
@@ -64,8 +64,8 @@ flag (`0x40000000`) on each object. Inspect the adapter object with
 ROM section and architecture-appropriate `ADDR64` relocations.
 
 For runtime verification, sign the matching `kernel_smoke.sys` using the test
-target's existing driver-signing setup. Copy it to an x64 or ARM64 Windows 11
-24H2 test target and run the following from an elevated command prompt, using
+target's existing driver-signing setup. Copy it to an x64 or ARM64 supported Windows
+test target and run the following from an elevated command prompt, using
 the full local path to the signed driver.
 
 ```bat

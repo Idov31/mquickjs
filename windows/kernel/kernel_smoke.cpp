@@ -56,7 +56,10 @@ extern "C" NTSTATUS DriverEntry(PDRIVER_OBJECT driver, PUNICODE_STRING)
 {
     constexpr size_t arena_size = 64 * 1024;
     constexpr ULONG pool_tag = 'jQmM';
-    void *arena = ExAllocatePool2(POOL_FLAG_NON_PAGED, arena_size, pool_tag);
+#pragma warning(push)
+#pragma warning(disable : 4996)
+    void *arena = ExAllocatePoolWithTag(NonPagedPoolNx, arena_size, pool_tag);
+#pragma warning(pop)
     if (!arena) {
         return STATUS_INSUFFICIENT_RESOURCES;
     }
